@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>보관요금 계산기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f4f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 16px 16px 12px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .days-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .days-box label {
+      font-weight: 600;
+    }
+    .days-box input {
+      width: 70px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid #d4d4d8;
+      text-align: right;
+      font-size: 13px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin: 8px 0 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 4px 3px;
+      border-bottom: 1px solid #e4e4e7;
+      text-align: right;
+    }
+    th:nth-child(1), td:nth-child(1) {
+      text-align: left;
+    }
+    th {
+      background: #f9fafb;
+    }
+    input[type="number"] {
+      width: 52px;
+      padding: 2px 3px;
+      border-radius: 4px;
+      border: 1px solid #d4d4d8;
+      text-align: right;
+      font-size: 12px;
+    }
+    tfoot td {
+      font-weight: bold;
+      background: #fafafa;
+    }
+    .total-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f9fafb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+    }
+    .total-box span.label {
+      font-weight: 600;
+    }
+    .summary {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>보관요금 계산기</h1>
+      <div style="font-size:11px;color:#6b7280;">3일 기준 / 4일째부터 추가</div>
+    </div>
+
+    <div class="days-box">
+      <label for="days">보관일수</label>
+      <input type="number" id="days" min="1" value="3" />
+      <span>일</span>
+    </div>
+
+    <!-- A그룹 -->
+    <div class="section-title">의류·신발·기타 (4일째부터 1일당 1,000원)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>기본</th>
+          <th>수량</th>
+          <th>추가</th>
+          <th>합계</th>
+        </tr>
+      </thead>
+      <tbody id="groupA">
+        <tr data-base="6000" data-extra-per-day="1000">
+          <td>성인외투</td>
+          <td>6,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="6000" data-extra-per-day="1000">
+          <td>아동외투(인외투)</td>
+          <td>6,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="4000" data-extra-per-day="1000">
+          <td>아동외투</td>
+          <td>4,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="5000" data-extra-per-day="1000">
+          <td>성인신발</td>
+          <td>5,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="3000" data-extra-per-day="1000">
+          <td>아동신발</td>
+          <td>3,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="5000" data-extra-per-day="1000">
+          <td>기타</td>
+          <td>5,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">의류·신발·기타 소계</td>
+          <td id="subtotalA">0</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- B그룹 -->
+    <div class="section-title">가방·캐리어·골프 (4일째부터 1일당 5,000원)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th>기본</th>
+          <th>수량</th>
+          <th>추가</th>
+          <th>합계</th>
+        </tr>
+      </thead>
+      <tbody id="groupB">
+        <tr data-base="15000" data-extra-per-day="5000">
+          <td>소형가방</td>
+          <td>15,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="20000" data-extra-per-day="5000">
+          <td>노트북</td>
+          <td>20,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="20000" data-extra-per-day="5000">
+          <td>캐리어 소형</td>
+          <td>20,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="25000" data-extra-per-day="5000">
+          <td>캐리어 중형</td>
+          <td>25,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="30000" data-extra-per-day="5000">
+          <td>캐리어 대형</td>
+          <td>30,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+        <tr data-base="35000" data-extra-per-day="5000">
+          <td>골프가방</td>
+          <td>35,000</td>
+          <td><input type="number" min="0" value="0" class="qty" /></td>
+          <td class="extra">0</td>
+          <td class="line-total">0</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">가방·캐리어·골프 소계</td>
+          <td id="subtotalB">0</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="total-box">
+      <span class="label">총 합계</span>
+      <span id="grandTotal">0 원</span>
+    </div>
+    <div class="summary" id="summaryText">
+      보관일수와 수량을 입력하면 자동 계산됩니다.
+    </div>
+  </div>
+
+  <script>
+    function formatNumber(num) {
+      return num.toLocaleString("ko-KR");
+    }
+
+    function calculate() {
+      const daysInput = document.getElementById("days");
+      let days = parseInt(daysInput.value || "0", 10);
+      if (isNaN(days) || days < 1) {
+        days = 1;
+        daysInput.value = 1;
+      }
+
+      const extraDays = Math.max(0, days - 3); // 4일차부터 추가
+
+      const groupA = document.getElementById("groupA").querySelectorAll("tr");
+      const groupB = document.getElementById("groupB").querySelectorAll("tr");
+
+      let subtotalA = 0;
+      let subtotalB = 0;
+
+      function processRow(row) {
+        const base = parseInt(row.getAttribute("data-base"), 10);
+        const extraPerDay = parseInt(row.getAttribute("data-extra-per-day"), 10);
+        const qtyInput = row.querySelector(".qty");
+        const extraCell = row.querySelector(".extra");
+        const lineTotalCell = row.querySelector(".line-total");
+
+        const qty = parseInt(qtyInput.value || "0", 10);
+        const extraPerItem = extraDays * extraPerDay;
+        const extraTotal = qty * extraPerItem;
+        const lineTotal = qty * (base + extraPerItem);
+
+        extraCell.textContent = qty > 0 ? formatNumber(extraTotal) : "0";
+        lineTotalCell.textContent = qty > 0 ? formatNumber(lineTotal) : "0";
+
+        return lineTotal;
+      }
+
+      groupA.forEach(row => {
+        subtotalA += processRow(row);
+      });
+
+      groupB.forEach(row => {
+        subtotalB += processRow(row);
+      });
+
+      document.getElementById("subtotalA").textContent = formatNumber(subtotalA);
+      document.getElementById("subtotalB").textContent = formatNumber(subtotalB);
+
+      const grandTotal = subtotalA + subtotalB;
+      document.getElementById("grandTotal").textContent = formatNumber(grandTotal) + " 원";
+
+      const summaryText = document.getElementById("summaryText");
+      summaryText.textContent =
+        "보관 " + days + "일 기준, 의류·신발·기타 " +
+        formatNumber(subtotalA) + "원 + 가방·캐리어·골프 " +
+        formatNumber(subtotalB) + "원 = 총 " +
+        formatNumber(grandTotal) + "원 입니다.";
+    }
+
+    document.getElementById("days").addEventListener("input", calculate);
+    document.querySelectorAll(".qty").forEach(input => {
+      input.addEventListener("input", calculate);
+    });
+
+    // 처음 열었을 때 바로 계산
+    calculate();
+  </script>
+</body>
+</html>
